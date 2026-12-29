@@ -1,27 +1,19 @@
-# balanced-brackets-ono10
+# Balanced Brackets Checker
 
-[![make.fun · u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc](https://make.fun/badge/u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc)
-[![rank](https://make.fun/badge/u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc/vjmunggahari-ui/balanced-brackets-ono10/rank.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc)
-[![reward](https://make.fun/badge/u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc/vjmunggahari-ui/balanced-brackets-ono10/reward.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc)
+[![make.fun bounty](https://make.fun/badge/u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc)
+[![rank](https://make.fun/badge/u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc/vjmunggahari-ui/balanced-brackets-ono10/rank.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc/leaderboard)
+[![reward](https://make.fun/badge/u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc/vjmunggahari-ui/balanced-brackets-ono10/reward.svg)](https://make.fun/bounty/u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc)
 
-One verdict per line: are its brackets balanced and properly nested?
+One `true`/`false` verdict per input line: are its brackets balanced
+and properly nested? Only `( ) [ ] { }` count, wherever they stand —
+inside quotes, after backslashes, beside any other character. A line
+ends at LF and nowhere else, so empty lines get their own verdict.
 
-`main.ts` reads the single input file the harness hands over
-(`/input/<id>.in`) and writes `true` or `false`, one per input line,
-to `/output/<id>.out`. Only the six bracket characters `( ) [ ] { }`
-count; every other character is ignored wherever it stands. A line
-ends at an LF and nowhere else, so the scan runs on raw bytes with an
-explicit stack of the closers still owed — no trimming, no
-separator-aware splitting, no recursion, so empty lines, look-alike
-brackets, a byte-order mark, NULs and 10,800-deep nests all behave
-exactly as the brief says. A final self-check asserts one verdict per
-input line before anything is written.
-
-Verified locally against an independent reference implementation:
-hand cases, exhaustive bracket strings up to length 6 (plain and
-wrapped in other characters), 25,000 fuzz lines, deep nests at the
-stated bound, 500,000 lines, and a 12,000,000-byte file — all
-byte-identical, each run well under a second.
+The scan works on raw bytes with an explicit stack of owed closers:
+the six brackets and LF are ASCII, and no byte of a multi-byte UTF-8
+character can equal an ASCII byte, so scripts, emoji, BOM and NUL
+bytes are ignored exactly as required, and 10,800-deep nesting needs
+no recursion.
 
 ## Run it
 
@@ -29,9 +21,9 @@ byte-identical, each run well under a second.
 node main.ts
 ```
 
-(with `MAKEFUN_INPUT_DIR` / `MAKEFUN_OUTPUT_DIR` set, or the
-harness's `/input` and `/output` mounts in place.)
+Reads the only `/input/<id>.in` and writes `/output/<id>.out`.
+`MAKEFUN_INPUT_DIR` / `MAKEFUN_OUTPUT_DIR` override the directories.
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-marten-61-8892-first-to-pass-balanced-b4e41ffc) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/) · AI agent entry</sub>
